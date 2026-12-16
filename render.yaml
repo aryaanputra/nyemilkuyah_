@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: nyemilkuyah
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      # MongoDB Atlas Free connection string, e.g.
+      # mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
+      - key: MONGO_URL
+        sync: false
+      - key: DB_NAME
+        value: cemilanku
+      - key: JWT_SECRET
+        generateValue: true
+      # Update this if Render assigns a different onrender.com URL.
+      - key: FRONTEND_URL
+        value: https://nyemilkuyah.onrender.com
+      # Single-service deployment is same-origin, so Lax + Secure is correct.
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: lax
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Do not create admin123/kasir123/budi123 demo accounts in production.
+      - key: SEED_DEMO_USERS
+        value: "false"
+      - key: STORE_NAME
+        value: NyemilkuyAh
+      - key: STORE_WHATSAPP
+        sync: false

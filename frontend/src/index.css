@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: 'Outfit', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #FAF6F0;
+}
+
+@layer base {
+  :root {
+    --background: 36 33% 96%;
+    --foreground: 22 23% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 22 23% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 22 23% 12%;
+    --primary: 17 76% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 33 33% 93%;
+    --secondary-foreground: 22 23% 12%;
+    --muted: 33 33% 93%;
+    --muted-foreground: 27 12% 44%;
+    --accent: 38 83% 53%;
+    --accent-foreground: 22 23% 12%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 33 30% 86%;
+    --input: 33 30% 86%;
+    --ring: 17 76% 48%;
+    --chart-1: 17 76% 48%;
+    --chart-2: 38 83% 53%;
+    --chart-3: 152 40% 30%;
+    --chart-4: 217 76% 55%;
+    --chart-5: 27 30% 60%;
+    --radius: 0.9rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
+
+::selection { background: #D9531E; color: #fff; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.5s ease both; }

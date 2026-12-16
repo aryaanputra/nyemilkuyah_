@@ -1,0 +1,147 @@
+{
+  "project_name": "CemilanKu - Indonesian Artisanal Snack Store",
+  "app_type": "hybrid_fullstack (e-commerce & multi-role management, mobile-first)",
+  "language": "Indonesian (Bahasa Indonesia)",
+  "design_archetype": "ORGANIC & WARM SPICE (Warm Oat Base + Terracotta Sambal Accent + Golden Turmeric)",
+  "color_palette": {
+    "background_light": "#FAF6F0",
+    "surface_card": "#FFFFFF",
+    "surface_secondary": "#F4EDE4",
+    "surface_dark": "#251C17",
+    "primary": "#D9531E",
+    "primary_hover": "#B83F12",
+    "primary_light": "#FDEEE8",
+    "accent_gold": "#EAA122",
+    "accent_green_wa": "#25D366",
+    "accent_green_wa_dark": "#1B9C4B",
+    "text_main": "#251C17",
+    "text_muted": "#7A6E65",
+    "text_light": "#FFFFFF",
+    "border_subtle": "#E6DBCF",
+    "border_focus": "#D9531E",
+    "status_pending": "#EAA122",
+    "status_success": "#2D6A4F",
+    "status_processing": "#2563EB",
+    "status_completed": "#059669",
+    "status_failed": "#DC2626"
+  },
+  "typography": {
+    "font_family_main": "Outfit, 'Plus Jakarta Sans', system-ui, sans-serif",
+    "font_family_heading": "Outfit, sans-serif",
+    "font_family_mono": "JetBrains Mono, monospace",
+    "rules": {
+      "h1_hero": "text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#251C17]",
+      "h2_section": "text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-[#251C17]",
+      "h3_card": "text-base sm:text-lg font-semibold text-[#251C17]",
+      "body": "text-sm sm:text-base text-[#251C17] leading-relaxed",
+      "caption": "text-xs text-[#7A6E65] font-medium tracking-wide",
+      "badge": "text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full",
+      "forbidden_heading_fonts": ["Inter", "Roboto", "Open Sans", "Space Grotesk"]
+    }
+  },
+  "layout_and_spacing": {
+    "philosophy": "Mobile-First Ergonomics with Tactile Warmth and Generous Spacing",
+    "container_padding": "px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto",
+    "bottom_nav": "Fixed bottom navigation bar on mobile screen (<768px) with 5 main actions: Beranda, Produk, Keranjang, Pesanan, Profil",
+    "top_nav": "Sticky glassmorphism header (backdrop-blur-md bg-[#FAF6F0]/90 border-b border-[#E6DBCF]) with role indicator switcher & cart drawer toggle",
+    "grid_product_catalog": "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6",
+    "bento_dashboard": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+  },
+  "roles_and_dashboards": {
+    "pelanggan": {
+      "title": "Halaman Pelanggan (Storefront)",
+      "pages": [
+        "Home (Hero promo banner, Kategori populer, Produk Unggulan, Produk Terbaru, Floating WA Contact)",
+        "Katalog Produk (Search bar, Filter Kategori: Semua, Keripik, Kerupuk, Manisan, Pedas, Traditional, Sort Price/Rating)",
+        "Detail Produk Modal/Page (Gallery, Deskripsi, Level Pedas, Netto/Berat, Stock counter, Add to Cart with qty)",
+        "Shopping Cart Drawer/Page (Qty controller, Note item, Subtotal, Ringkasan Belanja, Button Checkout)",
+        "Multi-step Checkout (Step 1: Info Pemesan & Alamat Kirim/Ambil, Step 2: Metode Pembayaran QRIS/COD, Step 3: Konfirmasi)",
+        "Order Tracker (Progress Stepper: Menunggu Pembayaran → Pembayaran Berhasil → Diproses → Siap Diambil/Dikirim → Selesai)",
+        "Riwayat Pesanan (Filter status pesanan, Re-order button, Download Struk/Receipt, Kirim WA Notifikasi)",
+        "Profil Pelanggan (Detail Akun, Alamat Tersimpan, Preference, Logout)",
+        "Auth (Modal/Page Switcher: Login & Register)"
+      ]
+    },
+    "owner": {
+      "title": "Dashboard Owner (Eksekutif & Analytics)",
+      "features": [
+        "KPI Cards: Total Penjualan (Rp), Total Transaksi, Total Pelanggan Aktif, Total Produk Catalog",
+        "Grafik Penjualan: Omset harian/mingguan/bulanan (Interactive Area/Bar chart)",
+        "Produk Terlaris: Top 5 snacks with sales count and revenue contribution",
+        "Pesanan Hari Ini & Monitor Status All Orders",
+        "Kelola Pengguna: User role distribution (Admin, Kasir, Pelanggan)"
+      ]
+    },
+    "admin": {
+      "title": "Dashboard Admin (Kelola Produk & Inventori)",
+      "features": [
+        "Product Management: CRUD snack items (Nama, Kategori, Harga, Stok, Deskripsi, Gambar URL, Level Pedas)",
+        "Stock Warning Badge: Highlight low stock items (<10 pcs) with instant restock trigger",
+        "Category Management: Add/edit product categories",
+        "Overview Order Monitoring"
+      ]
+    },
+    "kasir": {
+      "title": "Dashboard Kasir (POS & Verifikasi Pembayaran)",
+      "features": [
+        "Order Processing Queue: Tabs (Pesanan Baru, Menunggu Pembayaran, Sudah Dibayar, Diproses, Selesai)",
+        "Verifikasi Pembayaran QRIS: Preview bukti transfer / QRIS status verification with Approve/Reject action",
+        "Ubah Status Pesanan: Instant 1-click update status with automated customer WhatsApp notification preview",
+        "Quick Receipt Printer / POS View"
+      ]
+    }
+  },
+  "payment_and_whatsapp_flow": {
+    "payment_methods": [
+      "QRIS (Interactive dynamic QR display with copy payload, countdown timer 15m, and proof upload simulation)",
+      "COD (Cash On Delivery / Bayar di Tempat saat barang diterima/diambil)"
+    ],
+    "whatsapp_integration": {
+      "trigger": "Generates formatted WhatsApp message payload (wa.melink) containing Order ID, Customer Name, Items list, Total Price, Delivery Method, and Payment Status.",
+      "message_format": "Halo CemilanKu! Saya *[Nama]* ingin mengonfirmasi pesanan #*[OrderID]* dengan total Rp *[Total]*. Mohon segera diproses!"
+    }
+  },
+  "image_urls": {
+    "hero_banner": "https://images.unsplash.com/photo-1528751014936-863e6e7a319c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwzfHxpbmRvbmVzaWFuJTIwY3Jpc3B5JTIwY2hpcHMlMjBzbmFjayUyMGJvd2wlMjBmb29kJTIwcGFja2FnaW5nfGVufDB8fHx8MTc5MDEzMjQzOHww&ixlib=rb-4.1.0&q=85",
+    "kerupuk_kemplang": "https://images.pexels.com/photos/35644172/pexels-photo-35644172.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "snack_bowl_traditional": "https://images.pexels.com/photos/7886084/pexels-photo-7886084.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "fried_snacks_sambal": "https://images.pexels.com/photos/28371794/pexels-photo-28371794.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "qris_scan_mock": "https://images.pexels.com/photos/12935051/pexels-photo-12935051.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "crispy_chips": "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwxfHxpbmRvbmVzaWFuJTIwY3Jpc3B5JTIwY2hpcHMlMjBzbmFjayUyMGJvd2wlMjBmb29kJTIwcGFja2FnaW5nfGVufDB8fHx8MTc5MDEzMjQzOHww&ixlib=rb-4.1.0&q=85"
+  },
+  "testing_guidelines": {
+    "data_testid_convention": "kebab-case, role-based, distinct interactive elements",
+    "required_test_ids": [
+      "role-switcher-owner",
+      "role-switcher-admin",
+      "role-switcher-kasir",
+      "role-switcher-pelanggan",
+      "search-input-product",
+      "category-filter-all",
+      "category-filter-keripik",
+      "category-filter-kerupuk",
+      "category-filter-pedas",
+      "product-card-{id}",
+      "add-to-cart-btn-{id}",
+      "cart-drawer-toggle",
+      "cart-item-qty-plus-{id}",
+      "cart-item-qty-minus-{id}",
+      "checkout-submit-btn",
+      "payment-method-qris",
+      "payment-method-cod",
+      "order-status-stepper",
+      "whatsapp-notify-btn",
+      "admin-add-product-btn",
+      "kasir-verify-payment-btn-{id}",
+      "kasir-status-select-{id}"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "1. Ensure the app is 100% mobile responsive with mobile bottom navigation bar and desktop header.",
+    "2. Provide an easy role-switcher floating bar at the top/bottom so any user can test Owner, Admin, Kasir, and Pelanggan roles effortlessly.",
+    "3. Use warm appetizing colors (#FAF6F0 background, #D9531E primary terracotta orange, #EAA122 turmeric gold, #251C17 text). Never use cold slate gray or generic AI slop blue.",
+    "4. All text and labels must be in clear Bahasa Indonesia (e.g. 'Keranjang', 'Pesanan Saya', 'Menunggu Pembayaran', 'Siap Diambil').",
+    "5. Every key component must contain proper data-testid attributes according to testing_guidelines.",
+    "6. Include simulated state persistence (localStorage) for products, cart, order history, and user role so refreshed pages retain order progress and updates."
+  ]
+}

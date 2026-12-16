@@ -1,0 +1,58 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MongoDB: ensure running",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-lc",
+        "ROOT='${workspaceFolder}'; LOG=\"$ROOT/.data/log\"; mkdir -p \"$LOG\"; if /usr/sbin/lsof -nP -iTCP:27017 -sTCP:LISTEN >/dev/null 2>&1; then echo 'MongoDB already running on :27017'; exit 0; fi; DB=\"$ROOT/.data/db\"; if [ -f \"$HOME/data/db/WiredTiger\" ]; then DB=\"$HOME/data/db\"; echo 'Using existing DB: '\"$DB\"; else mkdir -p \"$DB\"; echo 'Using project DB: '\"$DB\"; fi; MONGOD=\"$ROOT/.tools/mongodb/bin/mongod\"; if [ ! -x \"$MONGOD\" ] && command -v mongod >/dev/null 2>&1; then MONGOD=$(command -v mongod); fi; if [ ! -x \"$MONGOD\" ]; then echo 'mongod not found. Bundled: '\"$ROOT/.tools/mongodb/bin/mongod\"; exit 1; fi; \"$MONGOD\" --dbpath \"$DB\" --logpath \"$LOG/mongod.log\" --bind_ip 127.0.0.1 --port 27017 --fork && echo 'MongoDB started';"
+      ],
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "Backend: FastAPI (uvicorn)",
+      "type": "shell",
+      "command": "${workspaceFolder}/backend/.venv/bin/python3.9",
+      "args": ["-m", "uvicorn", "server:app", "--host", "127.0.0.1", "--port", "8000", "--reload"],
+      "dependsOn": ["MongoDB: ensure running"],
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": [],
+      "isBackground": true,
+      "runOptions": { "instanceLimit": 1 },
+      "presentation": { "reveal": "always", "panel": "dedicated", "group": "dev", "clear": true }
+    },
+    {
+      "label": "Frontend: React (craco)",
+      "type": "shell",
+      "command": "npm",
+      "args": ["start"],
+      "options": {
+        "cwd": "${workspaceFolder}/frontend",
+        "env": { "BROWSER": "chrome" }
+      },
+      "problemMatcher": [],
+      "isBackground": true,
+      "runOptions": { "instanceLimit": 1 },
+      "presentation": { "reveal": "always", "panel": "dedicated", "group": "dev", "clear": true }
+    },
+    {
+      "label": "Dev: start all",
+      "dependsOn": ["MongoDB: ensure running", "Backend: FastAPI (uvicorn)", "Frontend: React (craco)"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev: stop servers",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-lc",
+        "pkill -f 'uvicorn server:app' 2>/dev/null; pkill -f 'craco start|react-scripts start' 2>/dev/null; pkill -x mongod 2>/dev/null; echo 'Stop signals sent (MongoDB/backend/frontend).';"
+      ],
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true }
+    }
+  ]
+}
